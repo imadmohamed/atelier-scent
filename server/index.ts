@@ -15,5 +15,5 @@ app.post("/api/logout",(req,res)=>{logout();res.json({ok:true})});
 app.get("/healthz",async(req,res)=>{try{await health();res.json({ok:true})}catch{res.status(503).json({ok:false})}});
 app.all("/api/store",async(req,res)=>{if(!["GET","POST"].includes(req.method)){res.status(405).end();return}try{const url=req.protocol+"://"+req.get("host")+req.originalUrl;const rq=new Request(url,{method:req.method,headers:{"origin":req.get("origin")||url.split("/api/")[0],"content-type":"application/json"},...(req.method==="POST"?{body:JSON.stringify(req.body)}:{})});const r=await (req.method==="POST"?POST(rq):GET(rq));res.status(r.status).json(await r.json())}catch{res.status(500).json({error:"Request failed"})}});
 app.use(express.static(path.resolve("dist")));app.get(/.*/,(_,res)=>res.sendFile(path.resolve("dist/index.html")));
-const server=app.listen(Number(process.env.PORT)||10000,"0.0.0.0",()=>console.log("Atelier Scent ready"));
+const server=app.listen(Number(process.env.PORT)||10000,"0.0.0.0",()=>console.log("Ceylon Dusk ready"));
 process.on("SIGTERM",()=>server.close(()=>shutdown().finally(()=>process.exit(0))));

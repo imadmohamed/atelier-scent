@@ -1,4 +1,4 @@
-# Atelier Scent
+# Ceylon Dusk
 A perfume storefront and private admin CRM. Render-compatible Node/React + PostgreSQL.
 The original ChatGPT Sites database is not included in this repository. A fresh database starts with an editable sample catalogue; historical customer/order records require a separate authorized migration. Never commit customer records or keys.
 Admin: /admin, password configured as ADMIN_PASSWORD (at least 16 characters).
